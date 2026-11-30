@@ -22,11 +22,18 @@ public class NPC : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
+        // Captured NPCs stop running away; they only need collision detection.
+        if (_wasCaptured)
+        {
+            return;
+        }
+
         if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
+            _navAgent.destination = GetPositionAwayFromPlayer();
         }
 
         _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
@@ -61,4 +68,12 @@ public class NPC : MonoBehaviour
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+    private void OnCollisionEnter (Collision collision)
+    {
+        if (_wasCaptured)
+        {
+            Instantiate(_explosionVFX, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+        }
+    }
 }

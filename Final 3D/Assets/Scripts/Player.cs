@@ -42,7 +42,25 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
-        
+
+        transform.Translate(new Vector3(horizontal, 0.0f, vertical) * (_moveSpeed * Time.deltaTime));
+
+        // Play the idle / walking animation according to the current movement.
+        if (_animator != null)
+        {
+            bool isWalking = Mathf.Abs(horizontal) > 0.1f || Mathf.Abs(vertical) > 0.1f;
+            _animator.SetBool("walking", isWalking);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
+        {
+            _isGrounded = false;
+            _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
+            if (_animator != null)
+            {
+                _animator.SetTrigger("jump");
+            }
+        }
 
         // This rotates the ball as you move.
         // You don't need to change this code.
@@ -56,4 +74,22 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     // Utilize a COLLISION method to prevent the player from double jumping.
     // The player should only be able to jump after making contact with the ground.
+    private void OnCollisionEnter (Collision collision)
+    {
+        if (collision.gameObject.tag.Equals("Ground"))
+        {
+            _isGrounded = true;
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // Leaving the ground (walking off a ledge) must also prevent jumping, so
+    // that the player cannot jump while falling.
+    private void OnCollisionExit (Collision collision)
+    {
+        if (collision.gameObject.tag.Equals("Ground"))
+        {
+            _isGrounded = false;
+        }
+    }
 }
