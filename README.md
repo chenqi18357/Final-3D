@@ -31,7 +31,7 @@ I think the animation of objects popping out from within the bubble could be imp
 
 #### Report 2
 
-When a bubble collides with a house, all its contents are released at once. It is recommended to set an interval for retrieving items to control the item dropped once and prevent all items from being dispensed simultaneously.
+When a bubble collides with a house, all its contents are released at once. It is recommended to set an interval for dropping items to control the item dropped once and prevent all items from being dispensed simultaneously.
 
 ### Milestone 2
 #### Report 1
