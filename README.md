@@ -1,7 +1,23 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-TODO.
+When making the jump functions, I wrote:
+
+private void OnCollisionEnter(Collision collision)
+{
+    if (collision.gameObject.CompareTag("Ground"))
+    {
+        _isGrounded = true;
+    }
+}
+
+// In Update
+if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
+{
+    _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
+}
+
+But I find that after the player jumped, they can jump again before landed. After I read the code many times, I finally noticed that I never change the _isGrounded to false. After reading the API, I find the method called OnCollisionExit(), which is called when something leaves the collusion. So, I wrote CompareTag and change the value of _isGrounded in this method. Then the jump function works correctly.
 
 ### Milestone 2
 TODO.
@@ -9,10 +25,10 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+I think the animation of objects popping out from within the bubble could be improved; it's not very intuitive. From the player's perspective, it looks as though the objects are falling from the sky.
 
 #### Report 2
-TODO.
+
 
 ### Milestone 2
 #### Report 1
