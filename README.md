@@ -12,6 +12,7 @@ private void OnCollisionEnter(Collision collision)
 }
 
 // In Update
+
 if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
 {
     _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
