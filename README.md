@@ -35,10 +35,12 @@ When a bubble collides with a house, all its contents are released at once. It i
 
 ### Milestone 2
 #### Report 1
-TODO.
+
+I think everything is fine overall, but it seems the background music isn't playing normally.
 
 #### Report 2
-TODO.
+
+After the game ends, the characters start rotating. I don't know if this is intentional or unintentional. If it's unintentional, it should be a bug, and you can check the code related to mouse movement.
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
